@@ -37,7 +37,7 @@ app_status_t app_init(void)
     * Initializes the logger (FreeRTOS queue)
     */
   if( app_logger_init() != EXEC_STATUS_INIT_OK ) {
-	  APP_LOG_ERROR(APP_NAME, "Logger NOT initialized\n");
+	  APP_LOG_ERROR(APP_NAME, "Logger NOT initialized.");
   }
   APP_LOG_INFO(APP_NAME, "Logger initialized.");
 

@@ -53,7 +53,7 @@ static void ws2812Thread(void *args) {
 	ws2812_tim = mx_tim8_gethandle();
 	HAL_TIM_Start(ws2812_tim);
 
-	uint32_t frame_count = 0;
+//	uint32_t frame_count = 0;
 	uint8_t *pDmxData = NULL;
 
 	uint32_t buf_idx = 0;
@@ -64,8 +64,8 @@ static void ws2812Thread(void *args) {
         if (xQueueReceive(xFullQueue, &pDmxData, pdMS_TO_TICKS(100)) == pdPASS)
         {
 
-            APP_LOG_INFO(APP_NAME, "Frame %lu | Buf: %p | RGB: (%d:%d:%d)",
-                          frame_count, pDmxData, pDmxData[0], pDmxData[1], pDmxData[2]);
+//            APP_LOG_INFO(APP_NAME, "Frame %lu | Buf: %p | RGB: (%d:%d:%d)",
+//                          frame_count, pDmxData, pDmxData[0], pDmxData[1], pDmxData[2]);
 
         	buf_idx = 0;
         	for(uint16_t idx = 0; idx < 60; idx++) {
@@ -91,7 +91,7 @@ static void ws2812Thread(void *args) {
     }
 
 	/* Delete the task */
-	APP_LOG_INFO(APP_NAME, "WS2811 stopped, delete WS2812 Task\n");
+	APP_LOG_INFO(APP_NAME, "WS2811 stopped, delete WS2812 Task");
 	vTaskDelete(NULL);
 }
 
@@ -121,29 +121,6 @@ void ws2812_init() {
 
 	if (xReturn != pdPASS)
 	{
-		APP_LOG_ERROR(APP_NAME, "WS2811 Task Creation failed (%ld)\n", xReturn);
+		APP_LOG_ERROR(APP_NAME, "WS2811 Task Creation failed (%ld)", xReturn);
 	}
 }
-
-//void ws2812_send_frame(const uint8_t *rgb_data) {
-//
-//	uint32_t buf_idx = 0;
-//
-//	while(ws2812_complete_flag == 0) {
-//	  __NOP();
-//	}
-//	ws2812_complete_flag = 0;
-//
-//	for(uint16_t idx = 0; idx < 8; idx++) {
-//		uint8_t r = rgb_data[idx * 3 + 0];
-//		uint8_t g = rgb_data[idx * 3 + 1];
-//		uint8_t b = rgb_data[idx * 3 + 2];
-//		uint32_t grb = ((uint32_t)g << 16) | ((uint32_t)r << 8) | b;
-//
-//		for(int8_t bit = 23; bit >=0; bit--) {
-//			ws2812_dma_buf[buf_idx++] = ((grb>>bit) & 1U) ? WS2812_BIT_1 : WS2812_BIT_0;
-//		}
-//	}
-//
-//	HAL_TIM_OC_StartChannel_DMA(ws2812_tim, HAL_TIM_CHANNEL_1, ws2812_dma_buf, WS2812_DMA_SIZE);
-//}

@@ -134,37 +134,6 @@ void artnet_handle_dmx(uint8_t *payload, uint16_t len)
 	        xQueueSend(xFullQueue, &pBuf, 0);
 	    }
 	}
-
-//	// If so play leds every time sequence changes. Save multiple 512 DMX-
-//	// frames
-//	if( p_sequence != dmx.Sequence ) {
-//		// For all leds map led-number to 512 dmx buffers
-//		unsigned int nr_leds = NR_LEDS;
-//		for(uint16_t idx = 0; idx < nr_leds*3; idx+=3) {
-//			uint8_t r,g,b;
-//			r = artdmx[idx/512].Data[idx%512];
-//			g = artdmx[(idx+1)/512].Data[(idx+1)%512];
-//			b = artdmx[(idx+2)/512].Data[(idx+2)%512];
-//			//pixel(r,g,b);
-//		}
-////					for(uint8_t idx = 0; idx < artdmx_index+1; idx++) {
-////						printf("SubUni %.2d: Sequence: %.2d\n", artdmx[idx].SubUni, artdmx[idx].Sequence);
-////					}
-//			artdmx_index = 0;
-//			artdmx[artdmx_index] = dmx;
-//		} else {
-//			if(artdmx_index < ARTNET_MAX_UNIVERSES) {
-//				artdmx_index++ ;
-//				artdmx[artdmx_index] = dmx;
-//			}
-//		}
-//		p_sequence = dmx.Sequence;
-//	}
-
-
-	// Update time
-//	art_status.dirty = true;
-//	art_status.last_update = HAL_GetTick();
 }
 
 
@@ -201,41 +170,18 @@ static void ArtNetClientThread(void *args)
     local_addr.sin_addr.s_addr = htonl(INADDR_ANY);
 
     if (bind(sock, (struct sockaddr *)&local_addr, sizeof(local_addr)) < 0) {
-        APP_LOG_ERROR(APP_NAME, "Socket bind failed\r\n");
+        APP_LOG_ERROR(APP_NAME, "Socket bind failed");
         close(sock);
         vTaskDelete(NULL);
         return;
     }
 
     // All well, inform
-    APP_LOG_INFO(APP_NAME, "ArtNet client initialized\n");
+    APP_LOG_INFO(APP_NAME, "ArtNet client initialized");
 
     uint8_t rx_buffer[530];
     struct sockaddr_in remote_addr;
     socklen_t addr_len = sizeof(remote_addr);
-
-//    while (RunClient == pdTRUE)
-//    {
-//        addr_len = sizeof(remote_addr); // Belangrijk: reset elke iteratie!
-//        int len = recvfrom(sock, rx_buffer, sizeof(rx_buffer), 0,
-//                           (struct sockaddr *)&remote_addr, &addr_len);
-//
-//        // Controleer minimale lengte en "Art-Net\0" header
-//        if (len >= 10 && memcmp(rx_buffer, "Art-Net\0", 8) == 0) {
-//            uint16_t opcode = rx_buffer | (rx_buffer << 8); // Little-Endian
-//
-//            if (opcode == ARTNET_OPCODE_POLL) {
-//                APP_LOG_INFO(APP_NAME, "ArtPoll ontvangen van xLights, stuur reply...");
-//                artnet_send_poll_reply(sock, &remote_addr);
-//            }
-//            else if (opcode == ARTNET_OPCODE_DMX) {
-//                // Hier komt je lichtdata binnen (kanaaldata start op rx_buffer)
-//                artnet_handle_recv(rx_buffer);
-//            }
-//        }
-//    }
-
-
 
 	while (RunClient == pdTRUE)
 	{
@@ -249,7 +195,7 @@ static void ArtNetClientThread(void *args)
         	switch(OpCode) {
 
         		case ARTNET_OPCODE_POLL:
-                	APP_LOG_INFO(APP_NAME, "ArtNet POLL received");
+                	//APP_LOG_INFO(APP_NAME, "ArtNet POLL received");
                 	artnet_handle_poll_reply(sock, &remote_addr);
 
 					break;
@@ -265,9 +211,6 @@ static void ArtNetClientThread(void *args)
 	}
 
 	close(sock);
-
-	/* Inspect task stack high water mark on exit. */
-	//APP_LOG_INFO(APP_NAME, "Task High Water Mark: (%ld)\n", uxTaskGetStackHighWaterMark(NULL));
 
 	/* Delete the task */
 	APP_LOG_INFO(APP_NAME, "ArtNet client stopped, delete ArtNet Task\n");
@@ -290,27 +233,9 @@ int artnet_init( void(*cb)(void *) )
 	{
 		APP_LOG_ERROR(APP_NAME, "ArtNet Task Creation failed (%ld)\n", xReturn);
 	}
-//	// Save callback
-//	onDataAvailable = cb;
-//
-//	// Setup new UDP connection
-//	pcb = udp_new();
-//
-//	// Bind to port Artnet discovery port
-//  	err_t err = udp_bind(pcb, IP_ADDR_ANY, ARTNET_DISCOVERY_PORT);
-//
-//	// Start receiver and set callback if all is ok
-//	if(ERR_OK == err) {
-//		udp_recv(pcb, artnet_recv, NULL);
-//	}
-//
-//	if(ERR_OK == err) {
-//		return OK;
-//	} else {
-//		return NOK;
-//	}
 	return 0;
 }
+
 
 int artnet_deinit(void) {
 	return 0;

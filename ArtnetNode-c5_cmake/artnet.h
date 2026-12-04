@@ -18,22 +18,6 @@
 int artnet_init( void(*cb)(void *) );
 int artnet_deinit();
 
-//struct ArtNetStatus {
-//	bool dirty;
-//	uint64_t	last_update;
-//};
-//
-//struct ArtNetStatus artnet_status(void);
-
-
-//struct ArtPoll {
-//	char ID[8];
-//	uint16_t OpCode;
-//	uint8_t ProtVerHi;
-//	uint8_t ProtVerLo;
-//	uint8_t Flags;
-//};
-
 typedef struct __attribute__((packed)) {
 	char ID[8]; 
 	uint16_t OpCode;
@@ -74,39 +58,6 @@ typedef struct __attribute__((packed)) {
 	uint8_t Filler[15];
 } ArtPollReply_t;
 
-
-//typedef struct __attribute__((packed)) {
-//    uint8_t  id;           // "Art-Net\0"
-//    uint16_t opCode;          // 0x2100 (Little-Endian op STM32)
-//    uint8_t  ipAddr;       // Eigen IP-adres van de STM32 (bijv. 192, 168, 1, 50)
-//    uint16_t port;            // 0x1936 (6454 in Little-Endian)
-//    uint16_t versInfo;        // Firmware versie (Big-Endian, bijv. 0x0100)
-//    uint8_t  netSwitch;       // Bits 14-8 van 15-bit Port-Address (0x00)
-//    uint8_t  subSwitch;       // Bits 7-4 van 15-bit Port-Address (0x00)
-//    uint16_t oem;             // OEM code (Big-Endian, bijv. 0x00FF voor onbekend/proto)
-//    uint8_t  ubeaVersion;     // 0
-//    uint8_t  status1;         // Status flags (bijv. 0xD0: normal indicator, Port-Address via frontpanel/netwerk)
-//    uint16_t estaMan;         // ESTA fabrikantcode (Little-Endian, 0x0000)
-//    char     shortName;   // Korte naam voor in xLights (max 17 tekens + '\0')
-//    char     longName;    // Lange omschrijving (max 63 tekens + '\0')
-//    char     nodeReport;  // Status tekst, bijv. "#0001 [0000] OK"
-//    uint16_t numPorts;        // Aantal poorten (Big-Endian: 1 poort = htons(1))
-//    uint8_t  portTypes;    // Type per poort: 0x80 = Output (van Art-Net naar DMX/LED)
-//    uint8_t  goodInput;    // Input status (0x00)
-//    uint8_t  goodOutput;   // Output status (0x80 = data wordt verzonden)
-//    uint8_t  swIn;         // Input universe (0-15)
-//    uint8_t  swOut;        // Output universe (0-15, bijv. {0, 0, 0, 0} voor Universe 0)
-//    uint8_t  swVideo;         // 0
-//    uint8_t  swMacro;         // 0
-//    uint8_t  swRemote;        // 0
-//    uint8_t  spare;        // 0
-//    uint8_t  style;           // 0x00 = StNode (DMX/LED node)
-//    uint8_t  mac;          // MAC-adres van de STM32
-//    uint8_t  bindIp;       // Zelfde als ipAddr
-//    uint8_t  bindIndex;       // 1
-//    uint8_t  status2;         // 0x08 = Node ondersteunt Art-Net 3/4 (15-bit port address)
-//    uint8_t  filler;      // Opvulling tot exact 239 bytes
-//} ArtPollReply_t;
 
 typedef struct __attribute__((packed)) {
 	char ID[8];

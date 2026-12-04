@@ -116,13 +116,13 @@ void AppLwipDnsFoundCallback(const char *name, const ip_addr_t *ipaddr, void *ca
     app_arg->ipaddr = *ipaddr;
 
     inet_ntop(AF_INET, &(app_arg->ipaddr), ip_str, INET_ADDRSTRLEN);
-    APP_LOG_INFO(APP_NAME, "DNS resolution callback done: %s -> %s\n", name, ip_str);
+    APP_LOG_INFO(APP_NAME, "DNS resolution callback done: %s -> %s", name, ip_str);
 
     app_arg->status = EXEC_STATUS_OK;
   }
   else
   {
-    APP_LOG_INFO(APP_NAME, "DNS resolution callback failed for %s\n", name);
+    APP_LOG_INFO(APP_NAME, "DNS resolution callback failed for %s", name);
 
     app_arg->status = EXEC_STATUS_ERROR;
   }
@@ -137,7 +137,7 @@ static void AppLwipSetManualIPv4Addr(struct netif *netif)
   ip_addr_t gw;
   ip_addr_t ip_addr_dns;
 
-  APP_LOG_INFO(APP_NAME, "Netif(%c%c): Setting manual IP address\n", netif->name[0], netif->name[1]);
+  APP_LOG_INFO(APP_NAME, "Netif(%c%c): Setting manual IP address", netif->name[0], netif->name[1]);
 
   /* Set the DNS server address if DHCP failed or if DHCP is not enabled */
   ip_addr_dns.addr = inet_addr(APP_LWIP_MANUAL_DNS_ADDR);
@@ -150,7 +150,7 @@ static void AppLwipSetManualIPv4Addr(struct netif *netif)
   netifapi_netif_set_addr(netif, &ipaddr, &netmask, &gw);
 
   /* DHCP specific configuration */
-  APP_LOG_INFO(APP_NAME, "Inform DHCP server of manual configuration\n");
+  APP_LOG_INFO(APP_NAME, "Inform DHCP server of manual configuration");
   netifapi_dhcp_inform(netif);
   /* End of DHCP specific configuration */
 }
@@ -162,7 +162,7 @@ static void AppLwipDhcpTimeoutCallback(TimerHandle_t xTimer)
   /* Check if we have an IP */
   if (ip4_addr_isany_val(*netif_ip4_addr(netif)))
   {
-    APP_LOG_INFO(APP_NAME, "DHCP timeout, stop DHCP client\n");
+    APP_LOG_INFO(APP_NAME, "DHCP timeout, stop DHCP client");
 
     netifapi_dhcp_stop(netif);
 
@@ -208,16 +208,16 @@ static void AppLwipNetifExtCallbackFn(struct netif *netif, netif_nsc_reason_t re
 
   if ((LWIP_NSC_IPV4_ADDR_VALID & reason) == LWIP_NSC_IPV4_ADDR_VALID)
   {
-    APP_LOG_INFO(APP_NAME, "Netif(%c%c): IPv4 address valid:\n", netif->name[0], netif->name[1]);
-    APP_LOG_INFO(APP_NAME, "IP addr: %s\n", ip4addr_ntoa(netif_ip4_addr(netif)));
-    APP_LOG_INFO(APP_NAME, "Netmask: %s\n", ip4addr_ntoa(netif_ip4_netmask(netif)));
-    APP_LOG_INFO(APP_NAME, "Gateway: %s\n", ip4addr_ntoa(netif_ip4_gw(netif)));
+    APP_LOG_INFO(APP_NAME, "Netif(%c%c): IPv4 address valid:", netif->name[0], netif->name[1]);
+    APP_LOG_INFO(APP_NAME, "IP addr: %s", ip4addr_ntoa(netif_ip4_addr(netif)));
+    APP_LOG_INFO(APP_NAME, "Netmask: %s", ip4addr_ntoa(netif_ip4_netmask(netif)));
+    APP_LOG_INFO(APP_NAME, "Gateway: %s", ip4addr_ntoa(netif_ip4_gw(netif)));
     for (int i = 0; i < DNS_MAX_SERVERS; i++)
     {
       const ip_addr_t *addr = dns_getserver(i);
       if (!ip_addr_isany(addr))
       {
-        APP_LOG_INFO(APP_NAME, "DNS[%d]:  %s\n", i, ip4addr_ntoa(ip_2_ip4(addr)));
+        APP_LOG_INFO(APP_NAME, "DNS[%d]:  %s", i, ip4addr_ntoa(ip_2_ip4(addr)));
       }
     }
 
@@ -239,19 +239,19 @@ static void AppLwipNetifExtCallbackFn(struct netif *netif, netif_nsc_reason_t re
     {
       if (p_link_args->status_changed.state == APP_LINK_UP)
       {
-        APP_LOG_INFO(APP_NAME, "Netif(%c%c): Ethernet Link is up\n", netif->name[0], netif->name[1]);
+        APP_LOG_INFO(APP_NAME, "Netif(%c%c): Ethernet Link is up", netif->name[0], netif->name[1]);
         /* Link is up */
         /* DHCP specific configuration */
-        APP_LOG_INFO(APP_NAME, "Netif(%c%c): Start DHCP client\n", netif->name[0], netif->name[1]);
+        APP_LOG_INFO(APP_NAME, "Netif(%c%c): Start DHCP client", netif->name[0], netif->name[1]);
         netifapi_dhcp_start(netif);
         xTimerStart(AppLwipDhcpTimerHandle, 0);
         /* End of DHCP specific configuration */
       }
       else if (p_link_args->status_changed.state == APP_LINK_DOWN)
       {
-        APP_LOG_INFO(APP_NAME, "Netif(%c%c): Ethernet Link is down\n", netif->name[0], netif->name[1]);
+        APP_LOG_INFO(APP_NAME, "Netif(%c%c): Ethernet Link is down", netif->name[0], netif->name[1]);
         /* DHCP specific configuration */
-        APP_LOG_INFO(APP_NAME, "Netif(%c%c): Stop DHCP client\n", netif->name[0], netif->name[1]);
+        APP_LOG_INFO(APP_NAME, "Netif(%c%c): Stop DHCP client", netif->name[0], netif->name[1]);
         netifapi_dhcp_stop(netif);
         xTimerStop(AppLwipDhcpTimerHandle, 0);
         /* End of DHCP specific configuration */
@@ -269,8 +269,6 @@ static void AppLwipThread(void *args)
 {
   err_t err;
 
-  //APP_LOG_INFO(APP_NAME, "Initializing LwIP\n");
-
   /* DHCP specific configuration */
   AppLwipDhcpTimerHandle = xTimerCreate("DHCP Timer Timeout",
                                         pdMS_TO_TICKS(APP_LWIP_DHCP_TIMEOUT_MS),
@@ -279,24 +277,18 @@ static void AppLwipThread(void *args)
                                         AppLwipDhcpTimeoutCallback);
   if (AppLwipDhcpTimerHandle == NULL)
   {
-    APP_LOG_INFO(APP_NAME, "DHCP Timer creation failed\n");
+    APP_LOG_INFO(APP_NAME, "DHCP Timer creation failed!");
   }
   /* End of DHCP specific configuration */
 
-  /** ########## Step 3.1 ##########
-    * Initializes the LwIP stack
-    * (only once during the entire life of the application.)
-    */
+  /*Initializes the LwIP stack (only once during the entire life of the application.) */
   err = mx_lwip_init();
   if (err != ERR_OK)
   {
-    APP_LOG_ERROR(APP_NAME, "mx lwip init failed (%d)\n", err);
+    APP_LOG_ERROR(APP_NAME, "mx lwip init failed (%d)!", err);
   }
 
-  /** ########## Step 3.2 ##########
-    * Initializes and registers network interface
-    */
-  /* Add applicative NetifExtCallback*/
+  /* Initializes and registers network interface. Add applicative NetifExtCallback */
   netif_add_ext_callback(&AppLwipNetifExtCallbackListener, AppLwipNetifExtCallbackFn);
 
   /* Set remove callback */
@@ -317,10 +309,8 @@ static void AppLwipThread(void *args)
   //AppLwipMdnsSetup(&Netif1);
   /* End of mDNS specific configuration */
 
-  /** ########## Step 3.3 ##########
-    * Acquires IP address
-    */
-  APP_LOG_INFO(APP_NAME, "Waiting for IP address\n");
+  /* Acquires IP address */
+  APP_LOG_INFO(APP_NAME, "Waiting for IP address ...");
   xEventGroupWaitBits(AppLwipEvents,
                       EVT_IP_ADDR_SET,
                       pdTRUE,
@@ -328,10 +318,12 @@ static void AppLwipThread(void *args)
                       portMAX_DELAY);
 
   /* Inspect task stack high water mark on exit. */
-  APP_LOG_INFO(APP_NAME, "Task High Water Mark: (%lu)\n", uxTaskGetStackHighWaterMark(NULL));
+  APP_LOG_INFO(APP_NAME, "Min free stack: %lu words (%lu bytes)",
+               uxTaskGetStackHighWaterMark(NULL),
+               (uint32_t)uxTaskGetStackHighWaterMark(NULL) * sizeof(StackType_t));
 
   /* Delete the task */
-  APP_LOG_INFO(APP_NAME, "Delete Task\n");
+  APP_LOG_INFO(APP_NAME, "Delete Task");
   vTaskDelete(NULL);
 }
 
