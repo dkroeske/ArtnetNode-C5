@@ -195,13 +195,13 @@ static void ArtNetClientThread(void *args)
         	switch(OpCode) {
 
         		case ARTNET_OPCODE_POLL:
-                	//APP_LOG_INFO(APP_NAME, "ArtNet POLL received");
+                	APP_LOG_INFO(APP_NAME, "ArtNet POLL received");
                 	artnet_handle_poll_reply(sock, &remote_addr);
 
 					break;
 
         		case ARTNET_OPCODE_DMX:
-		        	//APP_LOG_INFO(APP_NAME, "ArtNet DMX received");
+		        	APP_LOG_INFO(APP_NAME, "ArtNet DMX received");
 		        	artnet_handle_dmx(rx_buffer, len);
 		        	break;
         	}

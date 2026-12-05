@@ -13,6 +13,7 @@
 #define WS2812_BIT_0	0x2D
 #define WS2812_BIT_1	0x78
 
+
 // globals
 static volatile BaseType_t RunClient = pdTRUE;
 extern EventGroupHandle_t AppLwipEvents;
@@ -27,6 +28,9 @@ TaskHandle_t xWs2812TaskHandle = NULL;
 
 #define WS2812_DMA_SIZE ((60*24)+1)
 uint8_t ws2812_dma_buf[WS2812_DMA_SIZE];
+
+extern node_config_t g_node_cfg;
+extern node_status_t g_node_stat;
 
 //
 void HAL_TIM_CompareMatchCallback(hal_tim_handle_t *htim, hal_tim_channel_t channel)
@@ -87,6 +91,9 @@ static void ws2812Thread(void *args) {
 
             // Wacht tot de DMA helemaal klaar is
             ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(50));
+
+            // Update nr packets send
+            g_node_stat.artnet_packets++;
         }
     }
 

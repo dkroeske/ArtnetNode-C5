@@ -23,6 +23,8 @@
 extern "C" {
 #endif /* __cplusplus */
 
+#include "app.h"
+
 /* DHCP Timeout in milliseconds before assigning static IP address */
 #ifndef APP_LWIP_DHCP_TIMEOUT_MS
 #define APP_LWIP_DHCP_TIMEOUT_MS                   20000
@@ -72,6 +74,19 @@ extern "C" {
 #define APP_LWIP_START_THREAD_PRIO                 	24
 #define ARTNET_CLIENT_THREAD_PRIO                	24
 #define WS2812_THREAD_PRIO							24
+
+/* Config */
+typedef struct {
+    uint16_t num_leds;
+    uint8_t  universe;
+    uint8_t  color_order; // 0 = GRB, 1 = RGB
+} node_config_t;
+
+typedef struct {
+    uint32_t artnet_packets;
+    uint8_t  fps;
+} node_status_t;
+
 
 #ifdef __cplusplus
 }

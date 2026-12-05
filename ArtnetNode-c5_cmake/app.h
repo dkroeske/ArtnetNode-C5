@@ -23,7 +23,6 @@
 #include <stdio.h> /* printf */
 
 #include "mx_hal_def.h"       /* aliases to the target-specific generated code */
-//#include "mx_led.h"
 
 #ifdef __cplusplus
 extern "C" {

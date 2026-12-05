@@ -23,6 +23,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
   app_lwip.c
   artnet.c
   ws2812.c
+  app_web.c
+  app_config.c
 )
 
 target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC

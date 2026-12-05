@@ -42,6 +42,7 @@
       <files>
         <file category="other" name="mx_lwip_license.md" />
         <file category="header" name="lwipopts.h" />
+        <file category="header" name="lwipopts_user.h" attr="config" />
         <file category="header" name="mx_lwip_phy.h" />
         <file category="header" name="mx_lwip.h" />
         <file category="source" name="mx_lwip.c" />

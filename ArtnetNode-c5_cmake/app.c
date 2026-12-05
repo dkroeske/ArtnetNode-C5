@@ -21,6 +21,8 @@
 #include "app_lwip.h"
 #include "artnet.h"
 #include "ws2812.h"
+#include "app_web.h"
+
 //#include "app_sntp_client.h"
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
@@ -57,6 +59,13 @@ app_status_t app_init(void)
     */
   ws2812_init();
   APP_LOG_INFO(APP_NAME, "ws2812 initialized.");
+
+  /**
+   * Start the web thread
+   */
+  web_init();
+  APP_LOG_INFO(APP_NAME, "webpage initialized.");
+
 
   return return_status;
 }

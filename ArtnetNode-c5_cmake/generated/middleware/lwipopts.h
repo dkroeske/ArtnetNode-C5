@@ -420,7 +420,7 @@ void mx_lwip_sntp_set_system_time(u32_t sec, u32_t usec);
 /**
   * LWIP_NETCONN==1: Enable Netconn API (require to use api_lib.c)
   */
-#define LWIP_NETCONN                    0
+#define LWIP_NETCONN                    1
 
 /*
    ------------------------------------
@@ -516,6 +516,9 @@ void mx_lwip_sntp_set_system_time(u32_t sec, u32_t usec);
 #define LWIP_COMPAT_MUTEX_ALLOWED       0
 
 #define LWIP_FREERTOS_THREAD_STACKSIZE_IS_STACKWORDS 1
+
+/* Allow user-specific overrides of the default LwIP options. */
+#include "lwipopts_user.h"
 
 
 

@@ -5456,7 +5456,7 @@ solution:
                   "standalone": "RTOS",
                   "freertos": true,
                   "LWIP_SOCKET": true,
-                  "LWIP_NETCONN": false,
+                  "LWIP_NETCONN": true,
                   "LWIP_TCP": true,
                   "tcp_config": {
                     "MEMP_NUM_TCP_PCB": 15,
@@ -5493,7 +5493,7 @@ solution:
                   "sntp_client": true,
                   "lwiperf_enabled": false,
                   "mdns_enabled": false,
-                  "generate_lwipopts_user_h": false,
+                  "generate_lwipopts_user_h": true,
                   "generate_srand_code": true
                 }
               },
