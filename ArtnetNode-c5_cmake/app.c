@@ -18,6 +18,7 @@
 #include "app.h"
 
 #include "app_logger.h"
+#include "app_config.h"
 #include "app_lwip.h"
 #include "artnet.h"
 #include "ws2812.h"
@@ -34,6 +35,14 @@
 app_status_t app_init(void)
 {
   app_status_t return_status = EXEC_STATUS_INIT_OK;
+
+  /**
+    * Initializes the application settings
+    */
+  if( config_init() != EXEC_STATUS_INIT_OK ) {
+	  APP_LOG_ERROR(APP_NAME, "Init error.");
+  }
+  APP_LOG_INFO(APP_NAME, "Init OK.");
 
   /**
     * Initializes the logger (FreeRTOS queue)

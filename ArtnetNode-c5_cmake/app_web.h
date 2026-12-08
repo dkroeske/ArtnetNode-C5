@@ -9,7 +9,7 @@
 #define ARTNETNODE_C5_CMAKE_APP_WEB_H_
 
 #define APP_WEB_TASK_PRIO	(tskIDLE_PRIORITY + 10U)
-#define APP_WEB_TASK_STACK	512U
+#define APP_WEB_TASK_STACK	1024U
 
 app_status_t web_init(void);
 

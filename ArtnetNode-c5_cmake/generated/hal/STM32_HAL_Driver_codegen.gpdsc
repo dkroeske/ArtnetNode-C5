@@ -474,7 +474,7 @@
       <description>STMicroelectronics HAL FLASH Init dependencies</description>
       <require condition="CMSIS Core"/>
       <require condition="HAL System Init"/>
-      <require Cclass="Device" Cgroup="STM32 LL" Csub="FLASH"/>
+      <require Cclass="Device" Cgroup="STM32 HAL" Csub="FLASH"/>
     </condition>
     <condition id="HAL CORE Init and SBS">
       <description>STMicroelectronics HAL SBS Init dependencies</description>
@@ -583,6 +583,13 @@
       <files>
         <file category="source" name="mx_eth1.c" />
         <file category="header" name="mx_eth1.h" />
+      </files>
+    </component>
+    <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="FLASH"   Cversion="2.1.0" condition="HAL CORE Init and FLASH">
+      <description>TO BE DEFINED</description>
+      <files>
+        <file category="source" name="mx_flash.c" />
+        <file category="header" name="mx_flash.h" />
       </files>
     </component>
     <component generator="stm32c5xx_hal_mx2codegen" Cclass="Device" Cgroup="STM32CubeMX2 Config" Csub="ICACHE"   Cversion="2.1.0" condition="HAL CORE Init and ICACHE">

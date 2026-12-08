@@ -75,17 +75,33 @@ extern "C" {
 #define ARTNET_CLIENT_THREAD_PRIO                	24
 #define WS2812_THREAD_PRIO							24
 
-/* Config */
-typedef struct {
-    uint16_t num_leds;
-    uint8_t  universe;
-    uint8_t  color_order; // 0 = GRB, 1 = RGB
-} node_config_t;
 
-typedef struct {
-    uint32_t artnet_packets;
-    uint8_t  fps;
-} node_status_t;
+/* Artnet config stuff */
+#define CONFIG_MAGIC_NUMBER 0xA7E72026
+
+typedef struct __attribute__((aligned(16))) {
+    uint32_t magic;          // 4 bytes: Controlegetal om te checken of Flash geldig is
+    uint16_t led_count;      // 2 bytes: Aantal LEDs (1 - 340)
+    uint16_t start_universe; // 2 bytes: Start Universe (0 - 32767)
+    uint8_t  color_order;    // 1 byte : 0 = GRB, 1 = RGB
+    uint8_t  reserved[7];    // 7 bytes: Opvulling tot exact 16 bytes (128-bit quad-word)
+} ArtNetConfig_t;
+
+app_status_t config_init(void);
+app_status_t config_save(void);
+
+
+///* Config */
+//typedef struct {
+//    uint16_t num_leds;
+//    uint8_t  universe;
+//    uint8_t  color_order; // 0 = GRB, 1 = RGB
+//} node_config_t;
+//
+//typedef struct {
+//    uint32_t artnet_packets;
+//    uint8_t  fps;
+//} node_status_t;
 
 
 #ifdef __cplusplus

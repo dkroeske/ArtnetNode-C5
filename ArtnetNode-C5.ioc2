@@ -721,6 +721,11 @@
       "name": "HAL_DMA_PROJECT_USE_HAL",
       "value": 1,
       "originator": "sw-config-semaphore"
+    },
+    "HAL_FLASH_PROJECT_USE_HAL": {
+      "name": "HAL_FLASH_PROJECT_USE_HAL",
+      "value": 1,
+      "originator": "sw-config-semaphore"
     }
   }
 }"""
@@ -3648,6 +3653,10 @@ solution:
     "TIM8": {
       "driverConfigurationId": "2ebd95ff-990f-4ba4-b78e-806684629ec6",
       "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:TIM"
+    },
+    "FLASH": {
+      "driverConfigurationId": "ec2ef366-1909-49b7-a6d3-2ab68dfad757",
+      "driverId": "STMicroelectronics::Device:STM32CubeMX2 Config:FLASH"
     }
   }
 }"""
@@ -4127,6 +4136,22 @@ solution:
         "id": "767adedc-ef7a-4cc0-a9da-51631950c90d",
         "componentDescriptionId": "STMicroelectronics.lwip.2.1.0$STMicroelectronics::Network:LwIP:SNTP@2.0.0#lwip condition",
         "label": "LwIP:SNTP",
+        "expanded": true,
+        "userAdded": false
+      },
+      {
+        "$type": "http://st.com/schema/sw-composer#//MultiInstanceSWComponent",
+        "id": "3e1b584c-5875-4a7a-be28-56a901c96b47",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:FLASH@2.1.0#HAL CORE Init and FLASH",
+        "label": "STM32CubeMX2 Config:FLASH",
+        "expanded": true,
+        "userAdded": true
+      },
+      {
+        "$type": "http://st.com/schema/sw-composer#//SWComponent",
+        "id": "8b36c616-f363-4708-a3b1-1b37ee47b72f",
+        "componentDescriptionId": "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 HAL:FLASH@2.0.1#HAL FLASH",
+        "label": "STM32 HAL:FLASH",
         "expanded": true,
         "userAdded": false
       }
@@ -5000,6 +5025,17 @@ solution:
                   "mode": "",
                   "name": "mx_tim8_init",
                   "peripheral": "TIM"
+                },
+                {
+                  "_foreignKey": "FLASH",
+                  "_rank": 5,
+                  "callable": true,
+                  "generated": true,
+                  "hw_instance": "FLASH",
+                  "layer": "HAL",
+                  "mode": "",
+                  "name": "mx_flash_init",
+                  "peripheral": "FLASH"
                 }
               ],
               "code_generation": {
@@ -6192,6 +6228,37 @@ solution:
           }
         }
       ],
+      "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32CubeMX2 Config:FLASH@2.1.0#HAL CORE Init and FLASH": [
+        {
+          "index": 15,
+          "instanceId": "ec2ef366-1909-49b7-a6d3-2ab68dfad757",
+          "entity": "peripheral.flash",
+          "settings": {
+            "parameters": {
+              "info": {
+                "labels": [],
+                "layer": "HAL",
+                "init_type": "called"
+              },
+              "basic": {
+                "latency_display": 4,
+                "programming_delay_display": 2
+              },
+              "additional": {
+                "enable_single_ecc_interrupt": false,
+                "programming_mode": "QUADWORD",
+                "use_flash_programming": false
+              },
+              "system": {
+                "nvic": {
+                  "enable_interruption": false,
+                  "enable_interruption_nmi": false
+                }
+              }
+            }
+          }
+        }
+      ],
       "STMicroelectronics.stm32c5xx_hal_drivers.2.1.0$STMicroelectronics::Device:STM32 LL:GPIO@2.1.0#LL": [
         {
           "index": 0,
@@ -6766,6 +6833,7 @@ project:
     - component: STMicroelectronics::Device:STM32 HAL:DMA@2.1.0
     - component: STMicroelectronics::Device:STM32 HAL:ETH@2.1.0
     - component: STMicroelectronics::Device:STM32 HAL:EXTI@2.1.0
+    - component: STMicroelectronics::Device:STM32 HAL:FLASH@2.0.1
     - component: STMicroelectronics::Device:STM32 HAL:FLASH_ITF@2.1.0
     - component: STMicroelectronics::Device:STM32 HAL:GPIO@2.1.0
     - component: STMicroelectronics::Device:STM32 HAL:ICACHE@2.1.0
@@ -6796,6 +6864,7 @@ project:
     - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX MPU@2.1.0
     - component: STMicroelectronics::Device:STM32CubeMX2 Config:CORTEX NVIC@2.1.0
     - component: STMicroelectronics::Device:STM32CubeMX2 Config:ETH@2.1.0
+    - component: STMicroelectronics::Device:STM32CubeMX2 Config:FLASH@2.1.0
     - component: STMicroelectronics::Device:STM32CubeMX2 Config:ICACHE@2.1.0
     - component: STMicroelectronics::Device:STM32CubeMX2 Config:RCC@2.1.0
     - component: STMicroelectronics::Device:STM32CubeMX2 Config:RNG@2.1.0

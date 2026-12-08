@@ -24,16 +24,18 @@
  */
 
 
-/* Netconn API inschakelen voor de webserver taak */
-//#undef LWIP_NETCONN
-//#define LWIP_NETCONN                1
-
 /* Voldoende TCP-verbindingen en Netconn-structuren voor browser polling */
+#undef SO_REUSE
+#define SO_REUSE					1
+
 #undef MEMP_NUM_TCP_PCB
-#define MEMP_NUM_TCP_PCB            10
+#define MEMP_NUM_TCP_PCB            16
 
 #undef MEMP_NUM_NETCONN
-#define MEMP_NUM_NETCONN            10
+#define MEMP_NUM_NETCONN            12
+
+#undef TCP_MSL
+#define TCP_MSL						2000UL
 
 /* Mailboxes voor Netconn + FreeRTOS */
 #undef DEFAULT_TCP_RECVMBOX_SIZE

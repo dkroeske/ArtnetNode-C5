@@ -30,6 +30,7 @@ extern "C" {
 #include "mx_cortex_mpu.h"
 #include "mx_cortex_nvic.h"
 #include "mx_eth1.h"
+#include "mx_flash.h"
 #include "mx_icache.h"
 #include "mx_rcc.h"
 #include "mx_rng.h"
@@ -66,6 +67,12 @@ extern "C" {
     ETH1: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_eth1_init
+    ************************************************************* */
+
+  /* *************************************************************
+    FLASH: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_flash_init
     ************************************************************* */
 
   /* *************************************************************
@@ -127,6 +134,12 @@ extern "C" {
     ************************************************************* */
 
   /* *************************************************************
+    FLASH: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_flash_deinit
+    ************************************************************* */
+
+  /* *************************************************************
     ICACHE: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_icache_deinit
@@ -164,6 +177,12 @@ extern "C" {
     ETH1: No software label has been defined for this peripheral instance
       in the STM32CubeMX2 configuration panel.
       As a result, no aliases are generated for mx_eth1_gethandle
+    ************************************************************* */
+
+  /* *************************************************************
+    FLASH: No software label has been defined for this peripheral instance
+      in the STM32CubeMX2 configuration panel.
+      As a result, no aliases are generated for mx_flash_gethandle
     ************************************************************* */
 
   /* *************************************************************

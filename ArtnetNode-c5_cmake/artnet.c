@@ -139,7 +139,7 @@ void artnet_handle_dmx(uint8_t *payload, uint16_t len)
 
 static void ArtNetClientThread(void *args)
 {
-	APP_LOG_INFO(APP_NAME, "Initializing ArtNet client ...\n");
+	APP_LOG_INFO(APP_NAME, "Initializing ArtNet client ...");
 	xEventGroupWaitBits(AppLwipEvents,
 					  EVT_IP_ADDR_SET,
 					  pdTRUE,
@@ -213,7 +213,7 @@ static void ArtNetClientThread(void *args)
 	close(sock);
 
 	/* Delete the task */
-	APP_LOG_INFO(APP_NAME, "ArtNet client stopped, delete ArtNet Task\n");
+	APP_LOG_INFO(APP_NAME, "ArtNet client stopped, delete ArtNet Task");
 	vTaskDelete(NULL);
 }
 

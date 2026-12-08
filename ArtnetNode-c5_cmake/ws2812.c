@@ -29,8 +29,15 @@ TaskHandle_t xWs2812TaskHandle = NULL;
 #define WS2812_DMA_SIZE ((60*24)+1)
 uint8_t ws2812_dma_buf[WS2812_DMA_SIZE];
 
-extern node_config_t g_node_cfg;
-extern node_status_t g_node_stat;
+
+ws2812_status_t ws2812_status = {
+		.dmx_cnt = 0,
+		.fps = 10,
+};
+
+ws2812_status_t ws2812_get_status() {
+	return ws2812_status;
+}
 
 //
 void HAL_TIM_CompareMatchCallback(hal_tim_handle_t *htim, hal_tim_channel_t channel)
@@ -62,6 +69,10 @@ static void ws2812Thread(void *args) {
 
 	uint32_t buf_idx = 0;
 
+	TickType_t fps_last_tick = xTaskGetTickCount();
+	TickType_t last_rx_tick  = 0;
+	uint32_t fps_frame_cnt   = 0;
+
 	while (RunClient == pdTRUE)
 	{
         // Wacht max 100ms op een nieuw 512-byte blok van Art-Net
@@ -70,6 +81,9 @@ static void ws2812Thread(void *args) {
 
 //            APP_LOG_INFO(APP_NAME, "Frame %lu | Buf: %p | RGB: (%d:%d:%d)",
 //                          frame_count, pDmxData, pDmxData[0], pDmxData[1], pDmxData[2]);
+
+        	last_rx_tick = xTaskGetTickCount();
+        	ws2812_status.online = true;
 
         	buf_idx = 0;
         	for(uint16_t idx = 0; idx < 60; idx++) {
@@ -93,7 +107,27 @@ static void ws2812Thread(void *args) {
             ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(50));
 
             // Update nr packets send
-            g_node_stat.artnet_packets++;
+            ws2812_status.dmx_cnt++;
+
+            fps_frame_cnt++;
+
+            TickType_t now = xTaskGetTickCount();
+            TickType_t elapsed_ms = (now - fps_last_tick) * portTICK_PERIOD_MS;
+            if(elapsed_ms >= 1000) {
+            	ws2812_status.fps = (uint16_t)((fps_frame_cnt * 1000UL)/ elapsed_ms);
+            	fps_frame_cnt = 0;
+            	fps_last_tick = now;
+            }
+
+
+        } else {
+            TickType_t now = xTaskGetTickCount();
+            if ((now - last_rx_tick) * portTICK_PERIOD_MS > 1500) {
+                ws2812_status.online = 0;
+                ws2812_status.fps = 0;
+                fps_frame_cnt = 0;
+                fps_last_tick = now;
+            }
         }
     }
 
@@ -101,9 +135,6 @@ static void ws2812Thread(void *args) {
 	APP_LOG_INFO(APP_NAME, "WS2811 stopped, delete WS2812 Task");
 	vTaskDelete(NULL);
 }
-
-
-
 
 void ws2812_queue_init(void)
 {
