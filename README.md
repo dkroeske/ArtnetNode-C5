@@ -29,12 +29,11 @@ The NUCLEO-C5A3ZG provides an integrated Ethernet MAC and PHY, with a standard R
 
 Another important feature of the STM32C5 is its rich set of peripherals. I use DMA to drive the PWM output, ensuring highly accurate and consistent timing when transmitting pixel data to the LEDs. This is particularly important for protocols such as WS2811, where timing tolerances are relatively tight.
 ﻿
-﻿Fig 3. STM32C5 toggling i/o using dma and pwm @800kHz
+﻿![STM32C5 toggling i/o using dma and pwm @800kHz](doc/images/SDS2504X_Plus_PNG_4.png)
 
 For this proof of concept, I used outdoor-rated WS2811 LED pixel strings with an 800 kHz data rate. The implementation is designed with flexibility in mind, so support for other LED types and their respective timing protocols can be added in the future.
 
 The setup
-
 
 **Firmware architecture**
 
@@ -42,7 +41,7 @@ The firmware is developed using the STM32CubeMX2 ecosystem, which generates the 
 
 **FreeRTOS**
 ﻿
-﻿Fig 4. FreeRTOS tasks
+﻿![FreeRTOS tasks](doc/images/RTOS_arch.JPG)
 
 The networking functionality is built around the lwIP TCP/IP stack, running alongside FreeRTOS. The firmware is divided into three dedicated tasks:
 
@@ -50,20 +49,21 @@ Network task: Handles Ethernet communication using lwIP. It responds to Art-Net 
 Pixel driver task: Takes the received Art-Net data and drives the LED pixel strings using PWM and DMA. The pixel data is continuously shifted out to the WS2811 LEDs at their required 800 kHz data rate. DMA handles the actual data transfer from memory to the PWM peripheral, freeing the CPU from having to manage every individual bit. This ensures consistent timing while the processor remains available for networking and other tasks.
 Logger task: Provides diagnostic output during development. It periodically sends informational messages, warnings and errors to the virtual COM port exposed through the USB-C interface. I usually keep a PuTTY terminal open to monitor the firmware's operation and troubleshoot issues.
 ﻿
-﻿Fig 5. ArtNet monitoring using the Wireshark application
+﻿![ArtNet monitoring using the Wireshark application](doc/images/artnet_wireshark.JPG)
 
 In addition to the Art-Net protocol handling, an embedded HTTP web interface has been added for basic configuration and live monitoring. All user settings are stored directly in the microcontroller's Flash memory, ensuring they persist across power cycles. To aid with troubleshooting and verification, the web page features a status indicator showing when live DMX packets are actively being forwarded to the LEDs, along with a real-time FPS counter displaying the current framerate.
 ﻿
-﻿Fig 6. ArtNet monitoring using the Wireshark application
+﻿![Webpage for basic monitoring en settings](doc/images/webpage.JPG)
 
 **Hardware**
 ﻿
-﻿Fig 7. Straightforward levelshifting  to 5V and low impedance driver
+﻿
+![Straightforward levelshifting  to 5V and low impedance driver](doc/images/proto.jpeg)
 
 The hardware setup itself is relatively straightforward. The STM32C5 GPIO outputs operate at 3.3 V, whereas the WS2811 pixel strings expect a 5 V logic signal at their data input. I therefore used a suitable logic-level converter (74HCT02) from my junk box to translate the 3.3 V signal to 5 V.
 Because the data signal travels over relatively long wires, a low-impedance driver is important to maintain signal integrity. I also added a small series resistor to the data line to help damp signal reflections and reduce ringing. In a final design a 74AHCT125 is a good choice.
 ﻿
-﻿Fig 8. NUCLEO-C5A3ZG Arduino mount pixeldriver schematic
+﻿![NUCLEO-C5A3ZG Arduino mount pixeldriver schematic](doc/images/hdwr_schematic.JPG)
 
 Addressable LED pixel strings are available in several supply voltage variants, typically 5 V, 12 V and even 24 V. Using a higher supply voltage reduces the current for a given power level, which in turn reduces voltage drop across long power cables. This makes power distribution easier and reduces the need for additional power injection points along the LED strings.
 
@@ -100,7 +100,7 @@ But this is only the beginning. There are plenty of possibilities to explore:
 
 In the meantime, I'm taking a closer look at FreeRTOS, particularly task scheduling, synchronization and timing behaviour. I suspect there is still room for improvement in how the different tasks interact. That's very much work in progress!
 ﻿
-﻿Fig 9. xLights puts out an ArtNet DMX message every 50ms (20fps), DMA updates all pixels every 50ms.
+﻿![xLights puts out an ArtNet DMX message every 50ms (20fps), DMA updates all pixels every 50ms](doc/images/SDS2504X_Plus_PNG_6.png)
 
 All source code is available on GitHub in the link below. Feel free to explore it, experiment with it, and contribute ideas or improvements. I'm particularly interested in seeing where others might take this project.
 
